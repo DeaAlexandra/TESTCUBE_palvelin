@@ -1,0 +1,9 @@
+# Tietokannat eivät kuulu versionhallintaan (sisältävät ryhmätunnuksia)
+*.db
+*.db-wal
+*.db-shm
+*.bak
+
+# Salasanat ja muut salaisuudet
+*.env
+salaisuudet*
