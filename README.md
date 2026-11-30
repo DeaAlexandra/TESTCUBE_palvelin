@@ -13,6 +13,25 @@ TEST CUBE --MQTT--> Mosquitto --> Python-vastaanotin --> mittaukset.db
 | Kansio | Sisältö |
 |---|---|
 | `sql/` | Tietokantojen luontilauseet |
+| `vastaanotin/` | Python-vastaanotin: `tarkistus.py` (viestien tarkistus), `vastaanotin.py` (MQTT, tallennus, kuittaus), asetusesimerkki |
+| `systemd/` | `testcube-vastaanotin.service` |
+| `testit/` | automaattiset testit ja esimerkkiviestit (`ok_*` tallentuu, `hylatty_*` hylätään) |
+
+Testit (eivät tarvitse MQTT:tä eivätkä VM:n kantoja):
+```bash
+python3 -m unittest discover -s testit -v
+```
+
+## Kuittaus laitteelle
+
+Vastaanotin vastaa jokaiseen viestiin aiheeseen `testcube/kuittaus`:
+
+| Tilanne | Kuittaus |
+|---|---|
+| Tulos tallentui (tai oli jo tallessa) | `{"aihe":"tulos","nro":7,"ok":true,"id":42}` |
+| Tulos hylättiin | `{"aihe":"tulos","nro":7,"ok":false}` |
+| Vikamerkintä tallentui | `{"aihe":"vikaloki","kaynnistys":12,"aika_s":200,"koodi":101,"ok":true}` |
+| Ei kuittausta | tallennus ei onnistunut juuri nyt → laite yrittää uudelleen |
 
 ## Tietokannat
 

@@ -1,0 +1,18 @@
+# TEST CUBE -vastaanottimen asetukset
+#
+# Kopioi VM:llä (vain root ja palvelu voivat lukea):
+#   sudo install -d -m 755 /etc/testcube
+#   sudo install -o root -g testcube -m 640 vastaanotin.conf.esimerkki /etc/testcube/vastaanotin.conf
+#   sudo nano /etc/testcube/vastaanotin.conf
+# ja kirjoita salasanan paikalle MQTT-tunnuksen vastaanotin salasana.
+# Salasanaa EI kirjoiteta tähän esimerkkitiedostoon, koska se on gitissä.
+
+[mqtt]
+osoite = localhost
+portti = 1883
+tunnus = vastaanotin
+salasana = KIRJOITA_TAHAN
+
+[kannat]
+mittaukset = /var/lib/testcube/mittaukset.db
+vikalokit = /var/lib/testcube/vikalokit.db

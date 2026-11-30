@@ -11,8 +11,8 @@ PRAGMA journal_mode = WAL;
 -- ---------------------------------------------------------------------
 -- Laitteen EEPROM-vikalokista lähetetyt merkinnät.
 -- Laite lähettää merkinnät jälkikäteen, kun verkko toimii, joten sama
--- merkintä voi tulla kahdesti: UNIQUE estää tuplat (vastaanotin käyttää
--- INSERT OR IGNORE).
+-- merkintä voi tulla kahdesti: UNIQUE estää tuplat (vastaanotin tarkistaa
+-- tuplan ensin ja kuittaa sen tallentamatta uudelleen).
 -- koodilla ei ole viiteavainta vikakoodit-tauluun, jotta uuden
 -- ohjelmaversion koodi tallentuu, vaikka selitystä ei vielä ole lisätty.
 -- ---------------------------------------------------------------------

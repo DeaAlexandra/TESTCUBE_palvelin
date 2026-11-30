@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS mittaukset (
 
   -- mittauksen nimen pitää sopia tyyppiin
   CHECK (
-       (tyyppi = 'analog'  AND mittaus IN ('lampotila', 'valo', 'tuulensuunta'))
+      (tyyppi = 'analog'  AND mittaus IN ('lampotila', 'valo', 'tuulensuunta'))
     OR (tyyppi = 'digital' AND mittaus IN ('tuuli', 'sade', 'sisakosteus', 'ulkokosteus'))
   )
 );

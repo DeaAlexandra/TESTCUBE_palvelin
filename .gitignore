@@ -7,3 +7,10 @@
 # Salasanat ja muut salaisuudet
 *.env
 salaisuudet*
+
+# Omat muistiinpanot (ei versionhallintaan)
+omat/
+
+# Pythonin valimuisti
+__pycache__/
+*.pyc

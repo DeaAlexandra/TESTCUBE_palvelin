@@ -23,13 +23,7 @@ PRAGMA journal_mode = WAL;
 CREATE TABLE IF NOT EXISTS kayttajat (
   id                   INTEGER PRIMARY KEY,
   tunnus               TEXT    NOT NULL UNIQUE COLLATE NOCASE
-                       CHECK (length(tunnus) BETWEEN 3 AND 32),
-  salasana_tiiviste    TEXT    NOT NULL,
-  rooli                TEXT    NOT NULL CHECK (rooli IN ('opettaja', 'yllapitaja')),
-  aktiivinen           INTEGER NOT NULL DEFAULT 1 CHECK (aktiivinen IN (0, 1)),
-  luotu                TEXT    NOT NULL DEFAULT (datetime('now', 'localtime')),
-  viimeksi_kirjautunut TEXT
-);
+                        CHECK (tunnus GLOB '[a-zA-Z0-9][a-zA-Z0-9._-]*'),;
 
 -- ---------------------------------------------------------------------
 -- Jokainen kirjautumisyritys, onnistunut ja epäonnistunut.
