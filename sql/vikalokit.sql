@@ -50,6 +50,7 @@ INSERT OR IGNORE INTO vikakoodit (koodi, selitys_fi, selitys_en) VALUES
   (103, 'Mittauksen aikakatkaisu',          'Measurement timeout'),
   (201, 'Ei IP-osoitetta (DHCP)',           'No IP address (DHCP)'),
   (202, 'Ei yhteyttä palvelimeen',          'No connection to server'),
-  (203, 'Lähetys epäonnistui',              'Sending failed');
+  (203, 'Lähetys epäonnistui',              'Sending failed'),
+  (204, 'Palvelin hylkäsi tuloksen',        'Server rejected the result');
 
 PRAGMA user_version = 1;

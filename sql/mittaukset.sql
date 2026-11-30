@@ -26,6 +26,11 @@ CREATE TABLE IF NOT EXISTS mittaukset (
   tyyppi        TEXT NOT NULL CHECK (tyyppi IN ('analog', 'digital')),
   mittaus       TEXT NOT NULL,
   tiedot        TEXT NOT NULL CHECK (json_valid(tiedot)),
+  nro           INTEGER NOT NULL CHECK (nro BETWEEN 0 AND 4294967295),  -- laitteen antama lähetysnumero
+
+  -- Uusintayritys (kuittaus katosi) lähettää saman ryhmän ja numeron:
+  -- vastaanotin tunnistaa tuplan tästä ja kuittaa ok tallentamatta uudelleen.
+  UNIQUE (ryhma, nro),
 
   -- mittauksen nimen pitää sopia tyyppiin
   CHECK (
