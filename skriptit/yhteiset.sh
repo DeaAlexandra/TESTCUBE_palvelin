@@ -15,6 +15,7 @@
 KANTAKANSIO="/var/lib/testcube"
 MITTAUKSET_DB="$KANTAKANSIO/mittaukset.db"
 VIKALOKIT_DB="$KANTAKANSIO/vikalokit.db"
+KAYTTAJAT_DB="$KANTAKANSIO/kayttajat.db"   # luodaan selainkäyttöliittymän yhteydessä
 
 # Palvelun oma käyttäjä. Kantoja luetaan tällä käyttäjällä, jotta
 # root ei vahingossa luo kantakansioon tiedostoja, joita palvelu ei
