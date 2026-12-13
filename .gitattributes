@@ -1,0 +1,3 @@
+# Skriptit aina Linux-rivinvaihdoilla (LF), myös Windowsilta commitoituina.
+# CRLF-rivinvaihdot rikkoisivat bash-skriptit VM:llä.
+*.sh text eol=lf
