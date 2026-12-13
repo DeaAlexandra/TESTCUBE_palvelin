@@ -4,6 +4,10 @@
 *.db-shm
 *.bak
 
+# Varmuuskopiot (varmuuskopio.sh), sisältävät ryhmätunnuksia
+*.tar.gz
+*.tar.gz.sha256
+
 # Salasanat ja muut salaisuudet
 *.env
 salaisuudet*
